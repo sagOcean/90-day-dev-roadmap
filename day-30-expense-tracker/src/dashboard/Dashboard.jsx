@@ -30,36 +30,27 @@ function Dashboard() {
   const right_labels = ["By category", "Income vs expenses(6 months)"];
 
   return (
-    <>
-      <>
-        
-        
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <Desc_dashboard
+        heading="Dashboard"
+        description="Overview of your income, expenses, and savings"
+      />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 px-4 py-2">
-          <Desc_dashboard heading="Dashboard" description="overview of your income, expense and savings"></Desc_dashboard>
+      <Small_cards_combo />
 
-          {/* small cards */}
+      <Medium_card_structure
+        heading="Expense Breakdown"
+        right_label="By category"
+        empty_state="Add expenses to see your category breakdown"
+      />
+      <Medium_card_structure
+        heading="Monthly Cash Flow"
+        right_label="Income vs Expenses (Last 6 months)"
+        empty_state="Add transactions to see monthly cash flow"
+      />
 
-          <Small_cards_combo/>
-
-          {/* small cards finish */}
-
-          {/* medium cards start */}
-          <Medium_card_structure
-            heading={headings[0]}
-            right_label={right_labels[0]}
-          ></Medium_card_structure>
-          <Medium_card_structure
-            heading={headings[1]}
-            right_label={right_labels[1]}
-          ></Medium_card_structure>
-
-          {/* medium cards finish  */}
-
-          <Recent_transaction></Recent_transaction>
-        </div>
-      </>
-    </>
+      <Recent_transaction />
+    </div>
   );
 }
 
