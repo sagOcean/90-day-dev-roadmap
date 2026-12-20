@@ -11,7 +11,7 @@ function Budget_tab() {
         description="Track monthly spending limits by category"
       />
 
-      <div className="flex flex-col lg:col-span-4 bg-white rounded-xl border border-slate-200 shadow-xs p-6 gap-6">
+      <div className="flex flex-col lg:col-span-4 bg-white dark:bg-[#1E293B] rounded-xl border border-slate-200 shadow-xs p-6 gap-6">
         <Budget_header
           heading="Monthly Category Budgets"
           description="Set spending limits per expense category for the current month"
