@@ -3,12 +3,13 @@ import Budget_header from './Budget_header';
 import Budget_Card from './Budget_card';
 
 
-function Budget_tab() {
+function Budget_tab({onAddTransaction}) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
       <Desc_dashboard
         heading="Budgets"
         description="Track monthly spending limits by category"
+        onAddTransaction={onAddTransaction}
       />
 
       <div className="flex flex-col lg:col-span-4 bg-white dark:bg-[#1E293B] rounded-xl border border-slate-200 shadow-xs p-6 gap-6">

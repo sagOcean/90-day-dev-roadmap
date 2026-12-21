@@ -4,10 +4,9 @@ import Medium_card_structure from "./Medium cards/Medium_card_structure";
 import Desc_dashboard from "./Desc_dashboard";
 import Sidebar from "../Sidebar";
 import Small_cards_combo from "./Small_cards/Small_cards_combo";
-
 import { useState } from "react";
 
-function Dashboard() {
+function Dashboard({onAddTransaction}) {
   // for small cards
   const small_card_labels = [
     "Total balance",
@@ -28,12 +27,15 @@ function Dashboard() {
   // for medium cards
   const headings = ["Expense breakdown", "Monthly cashflow"];
   const right_labels = ["By category", "Income vs expenses(6 months)"];
+   
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
       <Desc_dashboard
         heading="Dashboard"
         description="Overview of your income, expenses, and savings"
+        onAddTransaction={onAddTransaction}
+        
       />
 
       <Small_cards_combo />

@@ -1,12 +1,13 @@
 import Desc_dashboard from "./dashboard/Desc_dashboard";
 
 
-function Analytics_tab() {
+function Analytics_tab({onAddTransaction}) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
       <Desc_dashboard
         heading="Analytics"
         description="Spending breakdown and financial insights"
+        onAddTransaction={onAddTransaction}
       />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:col-span-4">
         <div className="bg-white dark:bg-[#151E2E]  rounded-xl border border-slate-200 shadow-xs p-6 min-h-[300px] flex flex-col">
