@@ -1,4 +1,11 @@
-function Desc_dashboard({ heading, description }) {
+import { useState } from "react";
+
+
+
+function Desc_dashboard({ heading, description, onAddTransaction }) {
+
+  const [isActive,setIsActive] = useState(false);
+
   return (
     <header className="lg:col-span-4 flex flex-wrap justify-between items-center gap-4 mb-1">
       <div>
@@ -12,9 +19,13 @@ function Desc_dashboard({ heading, description }) {
         <button className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer">
           ⬆ Import CSV
         </button>
-        <button className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700 transition-colors cursor-pointer">
+        <button 
+        onClick={onAddTransaction}
+        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700 transition-colors cursor-pointer">
           + Add Transaction
         </button>
+
+        
       </div>
     </header>
   );

@@ -3,13 +3,14 @@ import Small_cards_combo from "./dashboard/Small_cards/Small_cards_combo";
 
 import { useState } from "react";
 
-function Transaction_tab() {
+function Transaction_tab({onAddTransaction}) {
   const [text, setText] = useState("");
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
       <Desc_dashboard
         heading="Transactions"
         description="Search, filter, and manage all entries"
+        onAddTransaction={onAddTransaction}
       />
       <Small_cards_combo />
 
