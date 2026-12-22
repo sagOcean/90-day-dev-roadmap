@@ -5,28 +5,33 @@ import Desc_dashboard from "./Desc_dashboard";
 import Sidebar from "../Sidebar";
 import Small_cards_combo from "./Small_cards/Small_cards_combo";
 import { useState } from "react";
+import Add_transaction from "../add_transaction";
 
-function Dashboard({onAddTransaction}) {
+function Dashboard({onAddTransaction,balance,income,expense,netIncome,incomeCount,expenseCount,savingsRate,transactions}) {
+  
+  
   // for small cards
-  const small_card_labels = [
-    "Total balance",
-    "Total income",
-    "Total expenses",
-    "This month net",
-  ];
-  const amounts = ["$0.00", "$0.00", "$0.00", "$0.00"];
-  const descriptions = [
-    "savings rate:0%",
-    "0 transactions",
-    "0 transactions",
-    "2026-12",
-  ];
+  // const small_card_labels = [
+  //   "Total balance",
+  //   "Total income",
+  //   "Total expenses",
+  //   "This month net",
+  // ];
+  // const amounts = ["$0.00", "$0.00", "$0.00", "$0.00"];
+  // const descriptions = [
+  //   "savings rate:0%",
+  //   "0 transactions",
+  //   "0 transactions",
+  //   "2026-12",
+  // ];
 
   
 
   // for medium cards
-  const headings = ["Expense breakdown", "Monthly cashflow"];
-  const right_labels = ["By category", "Income vs expenses(6 months)"];
+  // const headings = ["Expense breakdown", "Monthly cashflow"];
+  // const right_labels = ["By category", "Income vs expenses(6 months)"];
+
+
    
 
   return (
@@ -38,7 +43,7 @@ function Dashboard({onAddTransaction}) {
         
       />
 
-      <Small_cards_combo />
+      <Small_cards_combo balance={balance} income={income} expense={expense} netIncome={netIncome} incomeCount={incomeCount} expenseCount={expenseCount} savingsRate={savingsRate} />
 
       <Medium_card_structure
         heading="Expense Breakdown"
@@ -51,7 +56,8 @@ function Dashboard({onAddTransaction}) {
         empty_state="Add transactions to see monthly cash flow"
       />
 
-      <Recent_transaction />
+      <Recent_transaction transactions={transactions} />
+      
     </div>
   );
 }

@@ -3,7 +3,7 @@ import Small_cards_combo from "./dashboard/Small_cards/Small_cards_combo";
 
 import { useState } from "react";
 
-function Transaction_tab({onAddTransaction}) {
+function Transaction_tab({onAddTransaction,balance,income,expense,netIncome,savingsRate}) {
   const [text, setText] = useState("");
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -12,7 +12,7 @@ function Transaction_tab({onAddTransaction}) {
         description="Search, filter, and manage all entries"
         onAddTransaction={onAddTransaction}
       />
-      <Small_cards_combo />
+      <Small_cards_combo balance={balance} income={income} expense={expense} netIncome={netIncome} savingsRate={savingsRate} />
 
       <div className="lg:col-span-4 bg-white dark:bg-[#151E2E] rounded-xl border border-gray-200 dark:border-[#253247] shadow-xs p-6 flex flex-col gap-5">
         <div className="flex flex-wrap items-center gap-3">

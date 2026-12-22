@@ -1,29 +1,29 @@
 import Small_card_structure from "./Small_card_structure";
 
 
-function Small_cards_combo() {
+function Small_cards_combo({balance,income,expense,netIncome,incomeCount,expenseCount,savingsRate}) {
   const cards = [
     {
       label: "Total Balance",
-      amount: "$0.00",
-      description: "Savings rate: 0%",
+      amount: Number(balance),
+      description: `Savings rate: ${savingsRate.toFixed(2)}%`,
       tone: "default",
     },
     {
       label: "Total Income",
-      amount: "$0.00",
-      description: "0 transactions",
+      amount: Number(income),
+      description: `${incomeCount} transactions`,
       tone: "positive",
     },
     {
       label: "Total Expenses",
-      amount: "$0.00",
-      description: "0 transactions",
+      amount: Number(expense),
+      description: `${expenseCount} transactions`,
       tone: "negative",
     },
     {
       label: "This Month Net",
-      amount: "$0.00",
+      amount: Number(netIncome),
       description: "Current month",
       tone: "default",
     },
